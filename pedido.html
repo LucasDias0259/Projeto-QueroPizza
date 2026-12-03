@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Faça seu pedido na QueroPizza: escolha a pizza, a quantidade e informe seus dados.">
+    <meta name="description" content="Faça seu pedido na QueroPizza: escolha a pizza, as bebidas, a forma de pagamento e informe seus dados.">
     <title>Fazer pedido | QueroPizza</title>
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
@@ -18,6 +19,7 @@
         <a href="pedido.html" aria-current="page">Fazer pedido</a>
         <a href="contato.html">Suporte</a>
     </nav>
+    <button type="button" id="alternar-tema" class="botao-tema" aria-pressed="false">Tema escuro</button>
 </header>
 
 <main>
@@ -30,7 +32,7 @@
             <p class="mensagem-consulta"><strong>Confirme seus dados abaixo</strong></p>
 
             <label for="nome">Seu nome</label>
-            <input type="text" id="nome" name="nome" placeholder="Digite seu nome" autocomplete="name" required>
+            <input type="text" id="nome" name="nome" placeholder="Digite seu nome" autocomplete="name" minlength="3" required>
 
             <label for="telefone">Telefone</label>
             <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000" autocomplete="tel" required>
@@ -45,11 +47,94 @@
                 <option value="Pizza de Atum - R$ 42,90">Pizza de Atum - R$ 42,90</option>
             </select>
 
-            <label for="quantidade">Quantidade</label>
+            <label for="quantidade">Quantidade de pizzas</label>
             <input type="number" id="quantidade" name="quantidade" min="1" max="20" step="1" value="1" inputmode="numeric" required>
+
+            <fieldset class="bebidas-pedido">
+                <legend>Bebidas (opcional)</legend>
+                <div class="lista-bebidas">
+                    <div class="bebida-linha">
+                        <label for="qtd-cola">Refrigerante Cola <span class="preco-bebida">R$ 6,00</span></label>
+                        <input type="number" id="qtd-cola" name="qtd-cola" class="quantidade-bebida" data-nome="Refrigerante Cola" data-preco="6.00" min="0" max="10" step="1" value="0" inputmode="numeric">
+                    </div>
+
+                    <div class="bebida-linha">
+                        <label for="qtd-guarana">Guaraná <span class="preco-bebida">R$ 5,50</span></label>
+                        <input type="number" id="qtd-guarana" name="qtd-guarana" class="quantidade-bebida" data-nome="Guaraná" data-preco="5.50" min="0" max="10" step="1" value="0" inputmode="numeric">
+                    </div>
+
+                    <div class="bebida-linha">
+                        <label for="qtd-laranja">Refrigerante Laranja <span class="preco-bebida">R$ 5,50</span></label>
+                        <input type="number" id="qtd-laranja" name="qtd-laranja" class="quantidade-bebida" data-nome="Refrigerante Laranja" data-preco="5.50" min="0" max="10" step="1" value="0" inputmode="numeric">
+                    </div>
+
+                    <div class="bebida-linha">
+                        <label for="qtd-agua">Água mineral <span class="preco-bebida">R$ 3,00</span></label>
+                        <input type="number" id="qtd-agua" name="qtd-agua" class="quantidade-bebida" data-nome="Água mineral" data-preco="3.00" min="0" max="10" step="1" value="0" inputmode="numeric">
+                    </div>
+
+                    <div class="bebida-linha">
+                        <label for="qtd-suco">Suco de laranja <span class="preco-bebida">R$ 7,00</span></label>
+                        <input type="number" id="qtd-suco" name="qtd-suco" class="quantidade-bebida" data-nome="Suco de laranja" data-preco="7.00" min="0" max="10" step="1" value="0" inputmode="numeric">
+                    </div>
+                </div>
+            </fieldset>
 
             <label for="endereco">Endereço de entrega</label>
             <textarea id="endereco" name="endereco" rows="3" placeholder="Rua, número, bairro..." autocomplete="street-address" required></textarea>
+
+            <fieldset class="pagamento">
+                <legend>Forma de pagamento</legend>
+
+                <div class="opcoes-pagamento">
+                    <label class="opcao-radio">
+                        <input type="radio" name="pagamento" value="credito" required>
+                        <span>Cartão de crédito</span>
+                    </label>
+
+                    <label class="opcao-radio">
+                        <input type="radio" name="pagamento" value="debito">
+                        <span>Cartão de débito</span>
+                    </label>
+
+                    <label class="opcao-radio">
+                        <input type="radio" name="pagamento" value="dinheiro">
+                        <span>Dinheiro</span>
+                    </label>
+                </div>
+
+                <p class="aviso-simulacao">Simulação: use apenas números fictícios. Nenhum dado de cartão é enviado ou salvo.</p>
+
+                <div id="dados-cartao" class="dados-cartao" hidden>
+                    <label for="numeroCartao">Número do cartão</label>
+                    <input type="text" id="numeroCartao" name="numeroCartao" placeholder="0000 0000 0000 0000" inputmode="numeric" maxlength="19" autocomplete="off" aria-describedby="erro-numero-cartao">
+                    <span class="campo-erro" id="erro-numero-cartao" role="alert"></span>
+
+                    <label for="nomeCartao">Nome impresso no cartão</label>
+                    <input type="text" id="nomeCartao" name="nomeCartao" placeholder="Como está no cartão" autocomplete="off" aria-describedby="erro-nome-cartao">
+                    <span class="campo-erro" id="erro-nome-cartao" role="alert"></span>
+
+                    <div class="linha-cartao">
+                        <div>
+                            <label for="validadeCartao">Validade</label>
+                            <input type="text" id="validadeCartao" name="validadeCartao" placeholder="MM/AA" inputmode="numeric" maxlength="5" autocomplete="off" aria-describedby="erro-validade-cartao">
+                            <span class="campo-erro" id="erro-validade-cartao" role="alert"></span>
+                        </div>
+
+                        <div>
+                            <label for="cvvCartao">CVV</label>
+                            <input type="text" id="cvvCartao" name="cvvCartao" placeholder="123" inputmode="numeric" maxlength="4" autocomplete="off" aria-describedby="erro-cvv-cartao">
+                            <span class="campo-erro" id="erro-cvv-cartao" role="alert"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="dados-dinheiro" class="dados-dinheiro" hidden>
+                    <label for="troco">Troco para</label>
+                    <input type="text" id="troco" name="troco" placeholder="Ex.: 100,00" inputmode="decimal" autocomplete="off" aria-describedby="erro-troco">
+                    <span class="campo-erro" id="erro-troco" role="alert"></span>
+                </div>
+            </fieldset>
 
             <label for="observacao">Observação</label>
             <textarea id="observacao" name="observacao" rows="3" placeholder="Ex.: sem cebola"></textarea>
@@ -65,57 +150,9 @@
     <p>QueroPizza • Rua das Pizzas, 123 — Centro</p>
 </footer>
 
-<script>
-    const campoPizza = document.getElementById("pizzaEscolhida");
-    const campoQuantidade = document.getElementById("quantidade");
-    const campoTotal = document.getElementById("total");
-
-    // Pega o preço do texto da opção, ex.: "Margherita - R$ 39,90" -> 39.90
-    function extrairPreco(textoPizza) {
-        const partes = textoPizza.split("R$");
-        if (partes.length < 2) return 0;
-        return parseFloat(partes[1].trim().replace(/\./g, "").replace(",", "."));
-    }
-
-    function formatarReal(valor) {
-        return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-    }
-
-    function atualizarTotal() {
-        const preco = extrairPreco(campoPizza.value);
-        const quantidade = parseInt(campoQuantidade.value, 10) || 0;
-        campoTotal.textContent = formatarReal(preco * quantidade);
-    }
-
-    // Preenche a pizza vinda do cardápio, se houver
-    const params = new URLSearchParams(window.location.search);
-    const pizzaDaUrl = params.get("pizza");
-    if (pizzaDaUrl) {
-        campoPizza.value = pizzaDaUrl;
-    }
-
-    campoPizza.addEventListener("change", atualizarTotal);
-    campoQuantidade.addEventListener("input", atualizarTotal);
-    atualizarTotal();
-
-    // Confirmação ao enviar o formulário
-    document.getElementById("pedidoForm").addEventListener("submit", function (evento) {
-        evento.preventDefault();
-
-        const nome = document.getElementById("nome").value;
-        const pizza = campoPizza.value;
-        const quantidade = campoQuantidade.value;
-        const endereco = document.getElementById("endereco").value;
-        const total = formatarReal(extrairPreco(pizza) * parseInt(quantidade, 10));
-
-        document.getElementById("resultado").textContent =
-            "Obrigado, " + nome + "! Seu pedido de " + quantidade + " x " + pizza +
-            " foi recebido. Total: " + total + ". Entregaremos em: " + endereco;
-
-        this.reset();
-        campoTotal.textContent = formatarReal(0);
-    });
-</script>
+<script src="js/utils.js"></script>
+<script src="js/pedido.js"></script>
+<script src="js/script.js"></script>
 
 </body>
 </html>

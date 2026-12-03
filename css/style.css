@@ -12,6 +12,7 @@
 --ink: #10251a;
 --ink-soft: #4a5c51;
 --ink-muted: #5f6f66;
+--erro: #a80000;
 /*Pizzaria Italiana*/
 }
 
@@ -29,6 +30,17 @@ body {
     font-family: Arial, Helvetica, sans-serif;
     background: var(--bright-snow);
     color: var(--ink);
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--jungle-teal);
+    outline-offset: 3px;
+}
+
+header a:focus-visible,
+header button:focus-visible {
+    outline-color: var(--bright-snow);
 }
 
 header {
@@ -85,6 +97,21 @@ nav a:hover {
     color: var(--bright-snow);
     background-color: var(--brick-ember);
     border-radius: 20px;
+}
+
+.botao-tema {
+    background: transparent;
+    color: var(--bright-snow);
+    border: 1px solid var(--jungle-teal);
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.botao-tema:hover {
+    background: var(--jungle-teal);
 }
 
 .hero {
@@ -192,7 +219,8 @@ nav a:hover {
     object-fit: cover;
 }
 
-.card h2 {
+.card h2,
+.card h3 {
     color: var(--deep-forest);
     font-size: 1.3rem;
     margin: 12px 0;
@@ -304,6 +332,27 @@ textarea {
     resize: vertical;
 }
 
+.campo-erro {
+    display: block;
+    margin-top: 6px;
+    color: var(--erro);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.campo-erro:empty {
+    display: none;
+}
+
+.campo-invalido,
+.campo-invalido:focus {
+    border-color: var(--erro);
+}
+
+.campo-invalido:focus {
+    box-shadow: 0 0 0 3px rgba(168, 0, 0, 0.18);
+}
+
 .enviar {
     width: 100%;
     font-size: 17px;
@@ -327,11 +376,281 @@ textarea {
     border-left: none;
 }
 
+.filtro {
+    max-width: 650px;
+    margin: 0 auto 35px;
+    text-align: left;
+}
+
+.filtro label {
+    margin-top: 0;
+}
+
+.contador-resultados {
+    margin-top: 9px;
+    color: var(--ink-soft);
+    font-size: 14px;
+    text-align: center;
+}
+
+.sem-resultados {
+    margin-top: 12px;
+    padding: 16px;
+    background: var(--teal-pale);
+    border: 1px dashed var(--jungle-teal);
+    border-radius: 10px;
+    color: var(--deep-forest);
+    font-weight: bold;
+    text-align: center;
+}
+
+.grupo-cardapio {
+    margin-bottom: 45px;
+}
+
+.grupo-cardapio:last-of-type {
+    margin-bottom: 0;
+}
+
+.titulo-secao {
+    max-width: 1100px;
+    margin: 0 auto 20px;
+    color: var(--deep-forest);
+    font-size: 26px;
+    text-align: left;
+}
+
+.card--oculto,
+.grupo-oculto {
+    display: none;
+}
+
+.bebida-icone {
+    margin-bottom: 8px;
+    font-size: 46px;
+    line-height: 1;
+}
+
+.card-bebida {
+    text-align: center;
+}
+
+.card-bebida p {
+    min-height: 0;
+}
+
+.aviso-bebidas {
+    max-width: 650px;
+    margin: 20px auto 0;
+    color: var(--ink-soft);
+    font-size: 15px;
+}
+
+.aviso-bebidas a {
+    color: var(--brick-ember);
+    font-weight: bold;
+}
+
+fieldset {
+    min-width: 0;
+}
+
+.bebidas-pedido,
+.pagamento {
+    margin-top: 20px;
+    padding: 18px;
+    border: 1px solid var(--snow-dark);
+    border-radius: 10px;
+}
+
+.bebidas-pedido legend,
+.pagamento legend {
+    padding: 0 8px;
+    color: var(--deep-forest);
+    font-weight: bold;
+}
+
+.lista-bebidas {
+    display: grid;
+    gap: 12px;
+}
+
+.bebida-linha {
+    display: grid;
+    grid-template-columns: 1fr 86px;
+    align-items: center;
+    gap: 12px;
+}
+
+.bebida-linha label {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 0;
+}
+
+.bebida-linha input {
+    width: 86px;
+    text-align: center;
+}
+
+.preco-bebida {
+    color: var(--brick-ember);
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.opcoes-pagamento {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 8px 0 12px;
+}
+
+.opcao-radio {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 10px 14px;
+    border: 1px solid var(--snow-dark);
+    border-radius: 8px;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+.opcao-radio input {
+    width: auto;
+    margin: 0;
+    accent-color: var(--brick-ember);
+}
+
+.opcao-radio:has(input:checked) {
+    border-color: var(--brick-ember);
+    background: var(--teal-pale);
+}
+
+.aviso-simulacao {
+    margin-top: 10px;
+    color: var(--ink-muted);
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.linha-cartao {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
 footer {
     background: var(--deep-forest);
     color: var(--bright-snow);
     padding: 25px;
     text-align: center;
+}
+
+/* Tema escuro: mantém a paleta da pizzaria com fundos verdes e textos claros. */
+body.tema-escuro {
+    background: #0b1510;
+    color: #eef4f0;
+    color-scheme: dark;
+}
+
+body.tema-escuro .hero h1,
+body.tema-escuro .secao h1,
+body.tema-escuro .contato h1,
+body.tema-escuro .card h2,
+body.tema-escuro .card h3,
+body.tema-escuro .titulo-secao,
+body.tema-escuro label,
+body.tema-escuro legend {
+    color: #eef4f0;
+}
+
+body.tema-escuro .subtitulo,
+body.tema-escuro .card p,
+body.tema-escuro .contador-resultados,
+body.tema-escuro .aviso-bebidas {
+    color: #b9c9bf;
+}
+
+body.tema-escuro .card,
+body.tema-escuro form {
+    background: #12251a;
+    border-color: #2c4636;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.35);
+}
+
+body.tema-escuro input,
+body.tema-escuro select,
+body.tema-escuro textarea {
+    background: #0b1510;
+    border-color: #3a5746;
+    color: #eef4f0;
+}
+
+body.tema-escuro input::placeholder,
+body.tema-escuro textarea::placeholder {
+    color: #93a99b;
+}
+
+body.tema-escuro input:focus,
+body.tema-escuro select:focus,
+body.tema-escuro textarea:focus {
+    border-color: var(--jungle-teal);
+    box-shadow: 0 0 0 3px rgba(85, 133, 100, 0.3);
+}
+
+body.tema-escuro .campo-erro {
+    color: #ff9b96;
+}
+
+body.tema-escuro .campo-invalido,
+body.tema-escuro .campo-invalido:focus {
+    border-color: #ff9b96;
+}
+
+body.tema-escuro .resultado {
+    background: #173024;
+    border-left-color: var(--jungle-teal);
+    color: #eef4f0;
+}
+
+body.tema-escuro .resultado:empty {
+    background: transparent;
+    border-left: none;
+}
+
+body.tema-escuro .mensagem-consulta,
+body.tema-escuro .sem-resultados {
+    background: #173024;
+    color: #eef4f0;
+    border-color: var(--jungle-teal);
+}
+
+body.tema-escuro .card strong,
+body.tema-escuro .tag,
+body.tema-escuro .preco-bebida,
+body.tema-escuro .aviso-bebidas a {
+    color: #ff9b96;
+}
+
+body.tema-escuro .bebidas-pedido,
+body.tema-escuro .pagamento,
+body.tema-escuro .opcao-radio {
+    border-color: #3a5746;
+}
+
+body.tema-escuro .opcao-radio:has(input:checked) {
+    background: #173024;
+    border-color: #ff9b96;
+}
+
+body.tema-escuro .aviso-simulacao {
+    color: #9fb3a6;
 }
 
 @media (max-width: 850px) {
@@ -372,5 +691,34 @@ footer {
 
     .secao {
         padding: 50px 6%;
+    }
+
+    form {
+        padding: 20px;
+    }
+
+    .titulo-secao {
+        font-size: 22px;
+    }
+
+    .bebida-linha {
+        grid-template-columns: 1fr 74px;
+    }
+
+    .bebida-linha input {
+        width: 74px;
+    }
+
+    .opcoes-pagamento {
+        flex-direction: column;
+    }
+
+    .opcao-radio {
+        justify-content: flex-start;
+    }
+
+    .linha-cartao {
+        grid-template-columns: 1fr;
+        gap: 0;
     }
 }

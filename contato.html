@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Fale com o suporte da QueroPizza e envie sua dúvida, sugestão ou elogio.">
     <title>Suporte ao cliente | QueroPizza</title>
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/contato.css">
@@ -19,6 +20,7 @@
         <a href="pedido.html">Fazer pedido</a>
         <a href="contato.html" aria-current="page">Suporte</a>
     </nav>
+    <button type="button" id="alternar-tema" class="botao-tema" aria-pressed="false">Tema escuro</button>
 </header>
 
 <main>
@@ -26,24 +28,28 @@
         <h1>Fale com o nosso suporte</h1>
         <p class="subtitulo">Envie sua dúvida, sugestão ou elogio</p>
 
-        <form id="contatoForm">
+        <form id="contatoForm" novalidate>
             <label for="nome">Nome completo</label>
-            <input type="text" id="nome" name="nome" placeholder="Digite seu nome" autocomplete="name" required>
+            <input type="text" id="nome" name="nome" placeholder="Digite seu nome" autocomplete="name" minlength="3" required aria-describedby="erro-nome">
+            <span class="campo-erro" id="erro-nome" role="alert"></span>
 
             <label for="email">E-mail</label>
-            <input type="email" id="email" name="email" placeholder="voce@exemplo.com" autocomplete="email" required>
+            <input type="email" id="email" name="email" placeholder="voce@exemplo.com" autocomplete="email" required aria-describedby="erro-email">
+            <span class="campo-erro" id="erro-email" role="alert"></span>
 
             <label for="assunto">Assunto</label>
-            <select id="assunto" name="assunto" required>
+            <select id="assunto" name="assunto" required aria-describedby="erro-assunto">
                 <option value="">Selecione um assunto</option>
                 <option value="duvida">Dúvida</option>
                 <option value="sugestao">Sugestão</option>
                 <option value="elogio">Elogio</option>
                 <option value="outro">Outro</option>
             </select>
+            <span class="campo-erro" id="erro-assunto" role="alert"></span>
 
             <label for="mensagem">Mensagem</label>
-            <textarea id="mensagem" name="mensagem" rows="5" placeholder="Escreva sua mensagem" required></textarea>
+            <textarea id="mensagem" name="mensagem" rows="5" placeholder="Escreva sua mensagem" minlength="10" required aria-describedby="erro-mensagem"></textarea>
+            <span class="campo-erro" id="erro-mensagem" role="alert"></span>
 
             <button type="submit" class="botao enviar">Enviar mensagem</button>
         </form>
@@ -56,20 +62,9 @@
     <p>QueroPizza • Rua das Pizzas, 123 — Centro</p>
 </footer>
 
-<script>
-    document.getElementById("contatoForm").addEventListener("submit", function (evento) {
-        evento.preventDefault();
-
-        const nome = document.getElementById("nome").value;
-        const campoAssunto = document.getElementById("assunto");
-        const assunto = campoAssunto.options[campoAssunto.selectedIndex].textContent;
-
-        document.getElementById("resultado").textContent =
-            "Obrigado, " + nome + "! Sua mensagem sobre \"" + assunto + "\" foi recebida.";
-
-        this.reset();
-    });
-</script>
+<script src="js/utils.js"></script>
+<script src="js/validacao.js"></script>
+<script src="js/script.js"></script>
 
 </body>
 </html>

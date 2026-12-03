@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Conheça o cardápio da QueroPizza e escolha sua pizza favorita.">
+    <meta name="description" content="Conheça as pizzas e bebidas da QueroPizza e escolha sua favorita.">
     <title>Cardápio | QueroPizza</title>
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
@@ -18,74 +19,129 @@
         <a href="pedido.html">Fazer pedido</a>
         <a href="contato.html">Suporte</a>
     </nav>
+    <button type="button" id="alternar-tema" class="botao-tema" aria-pressed="false">Tema escuro</button>
 </header>
 
 <main>
     <section id="cardapio" class="secao">
         <h1>Nosso cardápio</h1>
-        <p class="subtitulo">Escolha sua favorita</p>
+        <p class="subtitulo">Escolha sua pizza e as bebidas</p>
 
-        <div class="cards">
-            <article class="card">
-                <div class="pizza">
-                    <img src="./images/pizza_margherita.jpg" alt="Pizza Margherita com mussarela, tomate e manjericão">
-                </div>
-                <h2>Margherita</h2>
-                <p>Molho de tomate, mussarela, tomate e manjericão.</p>
-                <strong>R$ 39,90</strong>
-                <button type="button" class="card-pizza__botao" aria-label="Pedir pizza Margherita" onclick="pedirPizza('Margherita - R$ 39,90')">
-                    Pedir a pizza
-                </button>
-            </article>
-
-            <article class="card">
-                <div class="pizza">
-                    <img src="./images/pizza_calabresa.jpg" alt="Pizza de calabresa com mussarela e cebola">
-                </div>
-                <h2>Calabresa</h2>
-                <p>Molho de tomate, mussarela, calabresa e cebola.</p>
-                <strong>R$ 42,90</strong>
-                <button type="button" class="card-pizza__botao" aria-label="Pedir pizza de calabresa" onclick="pedirPizza('Calabresa - R$ 42,90')">
-                    Pedir a pizza
-                </button>
-            </article>
-
-            <article class="card">
-                <div class="pizza">
-                    <img src="./images/pizza_frango_catupiry.jpg" alt="Pizza de frango desfiado com catupiry">
-                </div>
-                <h2>Frango com Catupiry</h2>
-                <p>Frango desfiado, mussarela e catupiry cremoso.</p>
-                <strong>R$ 44,90</strong>
-                <button type="button" class="card-pizza__botao" aria-label="Pedir pizza de frango com catupiry" onclick="pedirPizza('Frango com Catupiry - R$ 44,90')">
-                    Pedir a pizza
-                </button>
-            </article>
-
-            <article class="card">
-                <div class="pizza">
-                    <img src="./images/pizza_quatro_queijo.jpg" alt="Pizza quatro queijos com mussarela, provolone, parmesão e gorgonzola">
-                </div>
-                <h2>Quatro Queijos</h2>
-                <p>Mussarela, provolone, parmesão e gorgonzola.</p>
-                <strong>R$ 46,90</strong>
-                <button type="button" class="card-pizza__botao" aria-label="Pedir pizza quatro queijos" onclick="pedirPizza('Quatro Queijos - R$ 46,90')">
-                    Pedir a pizza
-                </button>
-            </article>
-
-            <article class="card">
-                <div class="pizza">
-                    <img src="./images/pizza-atum.jpg" alt="Pizza de atum com mussarela, cebola e azeitona">
-                </div>
-                <h2>Pizza de Atum</h2>
-                <p>Molho de tomate, mussarela, atum, cebola e azeitona.</p>
-                <strong>R$ 42,90</strong>
-                <button type="button" class="card-pizza__botao" aria-label="Pedir pizza de atum" onclick="pedirPizza('Pizza de Atum - R$ 42,90')">
-                    Pedir a pizza
-                </button>
-            </article>
+        <div class="filtro">
+            <label for="busca">Pesquisar no cardápio</label>
+            <input type="search" id="busca" name="busca" placeholder="Ex.: margherita, queijo, refrigerante..." autocomplete="off" aria-describedby="contador-resultados">
+            <p id="contador-resultados" class="contador-resultados" role="status" aria-live="polite"></p>
+            <p id="sem-resultados" class="sem-resultados" hidden>Nenhum item encontrado. Tente outro termo.</p>
         </div>
+
+        <section class="grupo-cardapio" aria-labelledby="titulo-pizzas">
+            <h2 id="titulo-pizzas" class="titulo-secao">Pizzas</h2>
+
+            <div class="cards">
+                <article class="card" data-tipo="pizza">
+                    <div class="pizza">
+                        <img src="./images/pizza_margherita.jpg" alt="Pizza Margherita com mussarela, tomate e manjericão">
+                    </div>
+                    <h3>Margherita</h3>
+                    <p>Molho de tomate, mussarela, tomate e manjericão.</p>
+                    <strong>R$ 39,90</strong>
+                    <button type="button" class="card-pizza__botao" data-pizza="Margherita - R$ 39,90" aria-label="Pedir pizza Margherita">
+                        Pedir a pizza
+                    </button>
+                </article>
+
+                <article class="card" data-tipo="pizza">
+                    <div class="pizza">
+                        <img src="./images/pizza_calabresa.jpg" alt="Pizza de calabresa com mussarela e cebola">
+                    </div>
+                    <h3>Calabresa</h3>
+                    <p>Molho de tomate, mussarela, calabresa e cebola.</p>
+                    <strong>R$ 42,90</strong>
+                    <button type="button" class="card-pizza__botao" data-pizza="Calabresa - R$ 42,90" aria-label="Pedir pizza de calabresa">
+                        Pedir a pizza
+                    </button>
+                </article>
+
+                <article class="card" data-tipo="pizza">
+                    <div class="pizza">
+                        <img src="./images/pizza_frango_catupiry.jpg" alt="Pizza de frango desfiado com catupiry">
+                    </div>
+                    <h3>Frango com Catupiry</h3>
+                    <p>Frango desfiado, mussarela e catupiry cremoso.</p>
+                    <strong>R$ 44,90</strong>
+                    <button type="button" class="card-pizza__botao" data-pizza="Frango com Catupiry - R$ 44,90" aria-label="Pedir pizza de frango com catupiry">
+                        Pedir a pizza
+                    </button>
+                </article>
+
+                <article class="card" data-tipo="pizza">
+                    <div class="pizza">
+                        <img src="./images/pizza_quatro_queijo.jpg" alt="Pizza quatro queijos com mussarela, provolone, parmesão e gorgonzola">
+                    </div>
+                    <h3>Quatro Queijos</h3>
+                    <p>Mussarela, provolone, parmesão e gorgonzola.</p>
+                    <strong>R$ 46,90</strong>
+                    <button type="button" class="card-pizza__botao" data-pizza="Quatro Queijos - R$ 46,90" aria-label="Pedir pizza quatro queijos">
+                        Pedir a pizza
+                    </button>
+                </article>
+
+                <article class="card" data-tipo="pizza">
+                    <div class="pizza">
+                        <img src="./images/pizza-atum.jpg" alt="Pizza de atum com mussarela, cebola e azeitona">
+                    </div>
+                    <h3>Pizza de Atum</h3>
+                    <p>Molho de tomate, mussarela, atum, cebola e azeitona.</p>
+                    <strong>R$ 42,90</strong>
+                    <button type="button" class="card-pizza__botao" data-pizza="Pizza de Atum - R$ 42,90" aria-label="Pedir pizza de atum">
+                        Pedir a pizza
+                    </button>
+                </article>
+            </div>
+        </section>
+
+        <section class="grupo-cardapio" aria-labelledby="titulo-bebidas">
+            <h2 id="titulo-bebidas" class="titulo-secao">Bebidas</h2>
+
+            <div class="cards">
+                <article class="card card-bebida" data-tipo="bebida">
+                    <div class="bebida-icone" aria-hidden="true">🥤</div>
+                    <h3>Refrigerante Cola</h3>
+                    <p>Refrigerante de cola, lata 350 ml.</p>
+                    <strong>R$ 6,00</strong>
+                </article>
+
+                <article class="card card-bebida" data-tipo="bebida">
+                    <div class="bebida-icone" aria-hidden="true">🥤</div>
+                    <h3>Guaraná</h3>
+                    <p>Refrigerante de guaraná, lata 350 ml.</p>
+                    <strong>R$ 5,50</strong>
+                </article>
+
+                <article class="card card-bebida" data-tipo="bebida">
+                    <div class="bebida-icone" aria-hidden="true">🍊</div>
+                    <h3>Refrigerante Laranja</h3>
+                    <p>Refrigerante de laranja, lata 350 ml.</p>
+                    <strong>R$ 5,50</strong>
+                </article>
+
+                <article class="card card-bebida" data-tipo="bebida">
+                    <div class="bebida-icone" aria-hidden="true">💧</div>
+                    <h3>Água mineral</h3>
+                    <p>Água mineral, garrafa 500 ml.</p>
+                    <strong>R$ 3,00</strong>
+                </article>
+
+                <article class="card card-bebida" data-tipo="bebida">
+                    <div class="bebida-icone" aria-hidden="true">🧃</div>
+                    <h3>Suco de laranja</h3>
+                    <p>Suco de laranja, garrafa 300 ml.</p>
+                    <strong>R$ 7,00</strong>
+                </article>
+            </div>
+
+            <p class="aviso-bebidas">Escolha as quantidades de bebidas na página <a href="pedido.html">Fazer pedido</a>.</p>
+        </section>
     </section>
 </main>
 
@@ -93,11 +149,8 @@
     <p>QueroPizza • Rua das Pizzas, 123 — Centro</p>
 </footer>
 
-<script>
-    function pedirPizza(nomePizza) {
-        window.location.href = "pedido.html?pizza=" + encodeURIComponent(nomePizza);
-    }
-</script>
+<script src="js/cardapio.js"></script>
+<script src="js/script.js"></script>
 
 </body>
 </html>
