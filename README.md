@@ -1,9 +1,8 @@
-
 # 🍕 QueroPizza — Site de Pizzaria
 
-Site de uma pizzaria desenvolvido para praticar **HTML e CSS**.
+Site de uma pizzaria desenvolvido para praticar **HTML, CSS e JavaScript**.
 
-O projeto apresenta um cardápio de pizzas e um formulário visual onde o cliente pode preencher seus dados para realizar um pedido.
+O projeto apresenta um cardápio de pizzas e um formulário onde o cliente pode preencher seus dados e visualizar a confirmação do pedido.
 
 ---
 
@@ -23,7 +22,7 @@ O cliente pode:
 - 💬 Adicionar uma observação
 - 📦 Preencher o formulário de pedido
 
-O formulário é apenas visual e não processa ou envia pedidos.
+O formulário não envia pedidos para nenhum servidor; o JavaScript apenas calcula o total e mostra a confirmação na tela.
 
 ---
 
@@ -33,6 +32,7 @@ O projeto utiliza:
 
 - **HTML5** — estrutura do site
 - **CSS3** — aparência, estilização e responsividade
+- **JavaScript** — cálculo do total e confirmação dos formulários
 
 ---
 
@@ -42,32 +42,31 @@ O projeto utiliza:
 QueroPizza/
 │
 ├── index.html
-├── style.css
-└── README.md
+├── cardapio.html
+├── pedido.html
+├── contato.html
+├── css/
+│   ├── reset.css
+│   ├── style.css
+│   └── contato.css
+├── images/
+├── Wireframe/
+├── README.md
+└── LICENSE
 ```
 
-### `index.html`
+### Páginas
 
-Contém a estrutura principal do site:
+- `index.html` — página inicial
+- `cardapio.html` — cardápio de pizzas
+- `pedido.html` — formulário de pedido com cálculo do total
+- `contato.html` — página de suporte ao cliente
 
-- Cabeçalho
-- Menu de navegação
-- Página inicial
-- Cardápio
-- Formulário de pedidos
-- Rodapé
+### `css/`
 
-### `style.css`
-
-Responsável pela aparência do site:
-
-- Cores
-- Fontes
-- Espaçamentos
-- Botões
-- Cards das pizzas
-- Formulário
-- Layout responsivo
+- `reset.css` — normalização dos estilos do navegador
+- `style.css` — estilos principais do site
+- `contato.css` — estilos específicos da página de contato
 
 ### `README.md`
 
@@ -103,11 +102,17 @@ Mussarela, provolone, parmesão e gorgonzola.
 
 **R$ 46,90**
 
+### 🐟 Atum
+
+Molho de tomate, mussarela, atum, cebola e azeitona.
+
+**R$ 42,90**
+
 ---
 
 ## 📝 Formulário de pedidos
 
-O site possui um formulário HTML com os seguintes campos:
+O site possui um formulário de pedido com os seguintes campos:
 
 ```text
 Nome
@@ -120,7 +125,7 @@ Observação
 
 O formulário permite que o cliente preencha os dados do pedido.
 
-**Observação:** como o projeto utiliza apenas HTML e CSS, os dados não são processados nem enviados para a pizzaria.
+**Observação:** como o projeto não possui backend, os dados não são processados nem enviados para a pizzaria. O JavaScript apenas calcula o total e mostra uma confirmação na tela.
 
 ---
 
@@ -128,9 +133,10 @@ O formulário permite que o cliente preencha os dados do pedido.
 
 O projeto atualmente é apenas um **front-end estático**.
 
+O JavaScript é usado apenas no navegador, para calcular o total e exibir a confirmação dos formulários.
+
 Não possui:
 
-- ❌ JavaScript
 - ❌ Banco de dados
 - ❌ Servidor/backend
 - ❌ Integração com WhatsApp
@@ -140,7 +146,7 @@ Não possui:
 - ❌ Armazenamento permanente dos pedidos
 - ❌ Processamento automático de pedidos
 
-O formulário é apenas visual.
+O formulário não envia dados para nenhum servidor.
 
 ---
 
@@ -225,7 +231,7 @@ O QueroPizza pode futuramente ser transformado em um sistema completo de pedidos
 
 Possíveis melhorias:
 
-- [ ] Adicionar JavaScript
+- [x] Adicionar JavaScript
 - [ ] Criar banco de dados
 - [ ] Criar backend
 - [ ] Criar painel administrativo
@@ -234,7 +240,7 @@ Possíveis melhorias:
 - [ ] Criar sistema de login
 - [ ] Cadastrar clientes
 - [ ] Criar carrinho de compras
-- [ ] Calcular o preço automaticamente
+- [x] Calcular o preço automaticamente
 - [ ] Adicionar taxa de entrega
 - [ ] Adicionar formas de pagamento
 - [ ] Integrar com WhatsApp
@@ -253,6 +259,8 @@ O projeto utiliza as seguintes tecnologias:
 HTML
  ↓
 CSS
+ ↓
+JavaScript
 ```
 
 ---

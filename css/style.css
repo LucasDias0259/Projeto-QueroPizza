@@ -1,15 +1,24 @@
 :root{
---espresso: #482728ff;
---spicy-paprika: #dd6031ff;
+/*Pizzaria Italiana*/
+--jungle-teal: #558564ff;
 --deep-forest: #003e1fff;
---golden-pollen: #f9cb40ff;
---vibrant-coral: #ff5757ff;
+--bright-snow: #f6f7f8ff;
+--brick-ember: #bf0603ff;
+--blood-red: #8d0801ff;
+
+/* Tons derivados para criar harmonia entre a paleta */
+--teal-pale: #e3ece6;
+--snow-dark: #dfe6e1;
+--ink: #10251a;
+--ink-soft: #4a5c51;
+--ink-muted: #5f6f66;
+/*Pizzaria Italiana*/
 }
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    background-attachment: fixed;
 }
 
 html {
@@ -18,13 +27,13 @@ html {
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background: linear-gradient(to top ,#482728ff, #dd6031ff,#f9cb40ff);
-    color: #292929;
+    background: var(--bright-snow);
+    color: var(--ink);
 }
 
 header {
-    background: #003e1fff;
-    color: white;
+    background: var(--deep-forest);
+    color: var(--bright-snow);
     padding: 18px 8%;
     display: flex;
     justify-content: space-between;
@@ -32,22 +41,31 @@ header {
     position: sticky;
     top: 0;
     z-index: 1000;
-
 }
 
-.site-nav a[aria-current="page"]{
-  background-color: white;
-  color: green;
+.site-nav a[aria-current="page"] {
+    background-color: var(--bright-snow);
+    color: var(--deep-forest);
 }
-.imagem-principal{
-  background-color: var(--deep-forest);
-  padding: 10px;
-  border: 3px solid var(--espresso);
+
+.imagem-principal {
+    width: 100%;
+    height: auto;
+    background-color: var(--deep-forest);
+    padding: 10px;
+    border: 3px solid var(--jungle-teal);
+    border-radius: 12px;
 }
 
 .logo {
+    color: var(--bright-snow);
     font-size: 25px;
     font-weight: bold;
+    text-decoration: none;
+}
+
+.logo:hover {
+    color: var(--teal-pale);
 }
 
 nav {
@@ -56,7 +74,7 @@ nav {
 }
 
 nav a {
-    color: white;
+    color: var(--bright-snow);
     border-radius: 20px;
     padding: 6px;
     text-decoration: none;
@@ -64,9 +82,8 @@ nav a {
 }
 
 nav a:hover {
-    text-decoration: none;
-    color: #f9cb40ff;
-    background-color: white;
+    color: var(--bright-snow);
+    background-color: var(--brick-ember);
     border-radius: 20px;
 }
 
@@ -76,12 +93,21 @@ nav a:hover {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background-color:none ;
+    gap: 48px;
+}
+
+.hero-text {
+    flex: 1;
+}
+
+.hero-media {
+    flex: 1;
+    max-width: 520px;
 }
 
 .hero h1 {
     font-size: 58px;
-    color: #8d1717;
+    color: var(--deep-forest);
     margin: 12px 0;
 }
 
@@ -92,14 +118,9 @@ nav a:hover {
 }
 
 .tag {
-    color: #b52222;
+    color: var(--brick-ember);
     font-weight: bold;
     letter-spacing: 2px;
-}
-
-.pizza-grande {
-    font-size: 190px;
-    filter: drop-shadow(8px 10px 5px rgba(0,0,0,0.2));
 }
 
 .botao {
@@ -108,16 +129,16 @@ nav a:hover {
     padding: 14px 25px;
     border: none;
     border-radius: 8px;
-    background: #b52222;
-    color: white;
+    background: var(--brick-ember);
+    color: var(--bright-snow);
     text-decoration: none;
     font-weight: bold;
     cursor: pointer;
 }
 
 .botao:hover {
-    background: #8d1717;
-    color: var(--golden-pollen);
+    background: var(--blood-red);
+    color: var(--bright-snow);
 }
 
 .secao {
@@ -125,48 +146,60 @@ nav a:hover {
     text-align: center;
 }
 
-.secao h2 {
+.secao h1 {
     font-size: 36px;
-    color: white;
+    color: var(--deep-forest);
 }
 
 .subtitulo {
     margin: 10px 0 35px;
-    color: wheat;
+    color: var(--ink-soft);
 }
 
-.cadastro{
-  background-color: var(--deep-forest);
-  color: #fff;
-  border-radius: 12px;
+.secao h1.cadastro {
+    max-width: 650px;
+    margin: 0 auto;
+    background-color: var(--deep-forest);
+    color: var(--bright-snow);
+    padding: 12px 20px;
+    border-radius: 12px;
 }
 
 .cards {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
     gap: 22px;
     max-width: 1100px;
     margin: auto;
 }
 
 .card {
-    background: white;
+    background: var(--bright-snow);
+    border: 1px solid var(--snow-dark);
     padding: 25px;
     border-radius: 14px;
-    box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
 }
 
 .card .pizza {
-    font-size: 70px;
+    overflow: hidden;
+    border-radius: 10px;
 }
 
-.card h3 {
-    color: #8d1717;
+.card .pizza img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card h2 {
+    color: var(--deep-forest);
+    font-size: 1.3rem;
     margin: 12px 0;
 }
 
 .card p {
-    color: #666;
+    color: var(--ink-soft);
     line-height: 1.5;
     min-height: 70px;
 }
@@ -174,54 +207,70 @@ nav a:hover {
 .card strong {
     display: block;
     margin-top: 15px;
+    color: var(--brick-ember);
     font-size: 20px;
 }
-.card-pizza__botao{
-  background-color: var(--vibrant-coral);
-  border-radius: 20px;
-  font-size: 20px;
-  padding: 12px;
-  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+
+.card-pizza__botao {
+    width: 100%;
+    background-color: var(--brick-ember);
+    color: var(--bright-snow);
+    border: none;
+    border-radius: 20px;
+    font-size: 20px;
+    padding: 12px;
+    cursor: pointer;
+    font-family: inherit;
 }
 
-
-.card-pizza__botao:hover{
-  background-color: var(--vibrant-coral);
-  color: var(--golden-pollen);
-  border-radius: 20px;
-  padding: 12px;
-  font-size: 20px;
-  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+.card-pizza__botao:hover {
+    background-color: var(--blood-red);
+    color: var(--bright-snow);
 }
+
 .pedido {
-    background-image: linear-gradient(to top, #dd6031ff,#482728ff);
-    background-attachment: fixed;
+    background-image: linear-gradient(to top, var(--deep-forest), var(--jungle-teal));
 }
-.total{
-  background-color: var(--deep-forest);
-  text-align: center;
-  color: white;
-}
-.mensagem-consulta{
-  background-color: var(--espresso);
-  color: #fff;
-  text-align: center;
 
+.pedido .subtitulo {
+    color: var(--bright-snow);
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.total {
+    background-color: var(--deep-forest);
+    text-align: center;
+    color: var(--bright-snow);
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.mensagem-consulta {
+    background-color: var(--teal-pale);
+    color: var(--deep-forest);
+    text-align: center;
+    padding: 10px 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
 }
 
 form {
-    background: white;
+    background: var(--bright-snow);
+    border: 1px solid var(--snow-dark);
     max-width: 650px;
     margin: auto;
     padding: 30px;
     border-radius: 14px;
     text-align: left;
-    box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
 }
 
 label {
     display: block;
     margin: 15px 0 7px;
+    color: var(--deep-forest);
     font-weight: bold;
 }
 
@@ -230,10 +279,25 @@ select,
 textarea {
     width: 100%;
     padding: 13px;
-    border: 1px solid #ccc;
+    background: var(--bright-snow);
+    border: 1px solid var(--snow-dark);
     border-radius: 7px;
+    color: var(--ink);
     font-size: 16px;
     font-family: inherit;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--ink-muted);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--jungle-teal);
+    box-shadow: 0 0 0 3px rgba(85, 133, 100, 0.2);
 }
 
 textarea {
@@ -249,18 +313,23 @@ textarea {
     max-width: 650px;
     margin: 20px auto 0;
     padding: 20px;
-    background: #e8f7e8;
+    background: var(--teal-pale);
+    border-left: 4px solid var(--jungle-teal);
     border-radius: 10px;
-    display: none;
+    color: var(--ink);
 }
 
-.resultado:not(:empty) {
-    display: block;
+/* Mantém a região viva acessível mesmo quando está vazia. */
+.resultado:empty {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border-left: none;
 }
 
 footer {
-    background: #003e1fff;
-    color: white;
+    background: var(--deep-forest);
+    color: var(--bright-snow);
     padding: 25px;
     text-align: center;
 }
@@ -281,20 +350,17 @@ footer {
         font-size: 42px;
     }
 
-    .pizza-grande {
-        font-size: 120px;
+    .hero p {
+        margin-inline: auto;
     }
 
-    .cards {
-        grid-template-columns: repeat(2, 1fr);
+    .hero-media {
+        max-width: 480px;
+        margin-inline: auto;
     }
 }
 
 @media (max-width: 550px) {
-    .cards {
-        grid-template-columns: 1fr;
-    }
-
     nav {
         gap: 12px;
         font-size: 14px;
@@ -308,4 +374,3 @@ footer {
         padding: 50px 6%;
     }
 }
-

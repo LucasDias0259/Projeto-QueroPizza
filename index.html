@@ -3,40 +3,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pizzaria QueroPizza: pizzas artesanais, cardápio variado e pedidos pelo site.">
     <title>Pizzaria QueroPizza</title>
-    <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
 <header>
-    <div class="logo">QueroPizza</div>
-    <nav class="site-nav" aria-label="Menu Principal">
-        <a href="contato.html">Suporte Ao Cliente</a>
+    <a class="logo" href="index.html">QueroPizza</a>
+    <nav class="site-nav" aria-label="Menu principal">
         <a href="index.html" aria-current="page">Início</a>
         <a href="cardapio.html">Cardápio</a>
+        <a href="pedido.html">Fazer pedido</a>
+        <a href="contato.html">Suporte</a>
     </nav>
 </header>
+
 <main>
     <section id="inicio" class="hero">
-        <div>
-          <img class="imagem-principal"src="./images/pizza-mexicana.jpg" alt="">
-            <p class="tag">Bem Vindo(a)</p>
+        <div class="hero-text">
+            <p class="tag">Bem-vindo(a)</p>
             <h1>A Pizzaria QueroPizza</h1>
             <p>Escolha sua pizza, informe seus dados e faça seu pedido.</p>
             <a class="botao" href="cardapio.html">Fazer meu pedido</a>
+        </div>
+        <div class="hero-media">
+            <img class="imagem-principal" src="./images/pizza-mexicana.jpg" alt="Pizza mexicana com queijo derretido, carne e pimentões" width="1000" height="667">
         </div>
     </section>
 </main>
 
 <footer>
-    <p>QueroPizza Rua xxxxxxx-xxx</p>
+    <p>QueroPizza • Rua das Pizzas, 123 — Centro</p>
 </footer>
 
-<script>
-    function pedirPizza(nomePizza) {
-        window.location.href = "pedido.html?pizza=" + encodeURIComponent(nomePizza);
-    }
-</script>
 </body>
 </html>

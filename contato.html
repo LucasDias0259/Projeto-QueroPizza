@@ -3,33 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Suporte ao cliente</title>
-    <link rel="stylesheet" href="css/contato.css">
+    <meta name="description" content="Fale com o suporte da QueroPizza e envie sua dúvida, sugestão ou elogio.">
+    <title>Suporte ao cliente | QueroPizza</title>
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/contato.css">
 </head>
 <body>
 
 <header>
-    <div class="logo">QueroPizza</div>
-    <nav class="site-nav">
-      <a href="contato.html" aria-current="page">Suporte Ao Cliente</a>
+    <a class="logo" href="index.html">QueroPizza</a>
+    <nav class="site-nav" aria-label="Menu principal">
         <a href="index.html">Início</a>
         <a href="cardapio.html">Cardápio</a>
+        <a href="pedido.html">Fazer pedido</a>
+        <a href="contato.html" aria-current="page">Suporte</a>
     </nav>
 </header>
 
 <main>
     <section class="secao contato">
-        <h2>Fale Com O Nosso Suporte Aqui Ou Enviei Uma Duvida Ou Sugestão</h2>
+        <h1>Fale com o nosso suporte</h1>
         <p class="subtitulo">Envie sua dúvida, sugestão ou elogio</p>
 
         <form id="contatoForm">
             <label for="nome">Nome completo</label>
-            <input type="text" id="nome" name="nome" placeholder="Digite seu nome" required>
+            <input type="text" id="nome" name="nome" placeholder="Digite seu nome" autocomplete="name" required>
 
             <label for="email">E-mail</label>
-            <input type="email" id="email" name="email" placeholder="voce@exemplo.com" required>
+            <input type="email" id="email" name="email" placeholder="voce@exemplo.com" autocomplete="email" required>
 
             <label for="assunto">Assunto</label>
             <select id="assunto" name="assunto" required>
@@ -46,12 +48,12 @@
             <button type="submit" class="botao enviar">Enviar mensagem</button>
         </form>
 
-        <div id="resultado" class="resultado"></div>
+        <div id="resultado" class="resultado" role="status" aria-live="polite"></div>
     </section>
 </main>
 
 <footer>
-    <p>QueroPizza Rua xxxxxxx-xxx</p>
+    <p>QueroPizza • Rua das Pizzas, 123 — Centro</p>
 </footer>
 
 <script>
@@ -59,7 +61,8 @@
         evento.preventDefault();
 
         const nome = document.getElementById("nome").value;
-        const assunto = document.getElementById("assunto").value;
+        const campoAssunto = document.getElementById("assunto");
+        const assunto = campoAssunto.options[campoAssunto.selectedIndex].textContent;
 
         document.getElementById("resultado").textContent =
             "Obrigado, " + nome + "! Sua mensagem sobre \"" + assunto + "\" foi recebida.";

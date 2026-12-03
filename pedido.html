@@ -3,71 +3,66 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pedidos</title>
-    <link rel="stylesheet" href="css/style.css">
+    <meta name="description" content="Faça seu pedido na QueroPizza: escolha a pizza, a quantidade e informe seus dados.">
+    <title>Fazer pedido | QueroPizza</title>
     <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
 <header>
-    <div class="logo">QueroPizza</div>
-    <nav class="site-nav">
-        <a href="contato.html">Suporte Ao Cliente</a>
+    <a class="logo" href="index.html">QueroPizza</a>
+    <nav class="site-nav" aria-label="Menu principal">
         <a href="index.html">Início</a>
         <a href="cardapio.html">Cardápio</a>
-        <a href="pedido.html" aria-current="page">Pedidos</a>
-
+        <a href="pedido.html" aria-current="page">Fazer pedido</a>
+        <a href="contato.html">Suporte</a>
     </nav>
 </header>
 
 <main>
     <section class="secao pedido">
-        <h1 class="cadastro">Você Na Página De Cadastro Porfavor Confimre Seus Dados</h1>
-        <h2>Faça seu pedido</h2>
-
+        <h1 class="cadastro">Faça seu pedido</h1>
         <p class="subtitulo">Preencha seus dados para finalizar</p>
 
-
-
         <form id="pedidoForm">
-          <p class="total">Total Do Pedido: <strong id="total">R$ 0,00</strong></p>
-          <p class="mensagem-consulta"><strong>Porfavor Confirme Seu Cadastro Abaixo</strong></p>
+            <p class="total">Total do pedido: <strong id="total">R$ 0,00</strong></p>
+            <p class="mensagem-consulta"><strong>Confirme seus dados abaixo</strong></p>
+
             <label for="nome">Seu nome</label>
-            <input type="text" id="nome" placeholder="Digite seu nome" required>
+            <input type="text" id="nome" name="nome" placeholder="Digite seu nome" autocomplete="name" required>
 
             <label for="telefone">Telefone</label>
-            <input type="tel" id="telefone" placeholder="(00) 00000-0000" required>
+            <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000" autocomplete="tel" required>
 
-            <label for="pizzaEscolhida">Pizza Escolhida</label>
-            <select id="pizzaEscolhida" required>
-                <option value="">Escolha Outra pizza</option>
+            <label for="pizzaEscolhida">Pizza escolhida</label>
+            <select id="pizzaEscolhida" name="pizza" required>
+                <option value="">Escolha uma pizza</option>
                 <option value="Margherita - R$ 39,90">Margherita - R$ 39,90</option>
                 <option value="Calabresa - R$ 42,90">Calabresa - R$ 42,90</option>
                 <option value="Frango com Catupiry - R$ 44,90">Frango com Catupiry - R$ 44,90</option>
                 <option value="Quatro Queijos - R$ 46,90">Quatro Queijos - R$ 46,90</option>
-                 <option value="Pizza Atum - R$ 42,90">Pizza Atum - R$ 42,90</option>
+                <option value="Pizza de Atum - R$ 42,90">Pizza de Atum - R$ 42,90</option>
             </select>
 
             <label for="quantidade">Quantidade</label>
-            <input type="number" id="quantidade" min="1" max="20" value="1" required>
+            <input type="number" id="quantidade" name="quantidade" min="1" max="20" step="1" value="1" inputmode="numeric" required>
 
             <label for="endereco">Endereço de entrega</label>
-            <textarea id="endereco" rows="3" placeholder="Rua, número, bairro..." required></textarea>
+            <textarea id="endereco" name="endereco" rows="3" placeholder="Rua, número, bairro..." autocomplete="street-address" required></textarea>
 
             <label for="observacao">Observação</label>
-            <textarea id="observacao" rows="3" placeholder="Ex.: sem cebola"></textarea>
-
+            <textarea id="observacao" name="observacao" rows="3" placeholder="Ex.: sem cebola"></textarea>
 
             <button type="submit" class="botao enviar">Enviar pedido</button>
-
         </form>
 
-        <div id="resultado" class="resultado"></div>
+        <div id="resultado" class="resultado" role="status" aria-live="polite"></div>
     </section>
 </main>
 
 <footer>
-    <p>QueroPizza Rua xxxxxxx-xxx</p>
+    <p>QueroPizza • Rua das Pizzas, 123 — Centro</p>
 </footer>
 
 <script>
@@ -79,7 +74,7 @@
     function extrairPreco(textoPizza) {
         const partes = textoPizza.split("R$");
         if (partes.length < 2) return 0;
-        return parseFloat(partes[1].trim().replace(".", "").replace(",", "."));
+        return parseFloat(partes[1].trim().replace(/\./g, "").replace(",", "."));
     }
 
     function formatarReal(valor) {
@@ -92,7 +87,7 @@
         campoTotal.textContent = formatarReal(preco * quantidade);
     }
 
-    // Preenche a pizza vinda da URL, se houver
+    // Preenche a pizza vinda do cardápio, se houver
     const params = new URLSearchParams(window.location.search);
     const pizzaDaUrl = params.get("pizza");
     if (pizzaDaUrl) {
@@ -121,5 +116,6 @@
         campoTotal.textContent = formatarReal(0);
     });
 </script>
+
 </body>
 </html>
