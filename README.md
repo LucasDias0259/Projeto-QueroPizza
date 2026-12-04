@@ -291,7 +291,7 @@ O JavaScript calcula o total, valida os dados do cartão simulado e mostra a con
 - [x] Interface responsiva
 - [x] README atualizado
 - [x] Commits registrando a evolução
-- [ ] Publicação atualizada no GitHub Pages
+- [x] Publicação atualizada no GitHub Pages
 
 ---
 
